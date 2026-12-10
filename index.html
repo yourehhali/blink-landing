@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blink Delivery — Bientôt disponible</title>
+    <meta name="description"
+        content="Blink Delivery relie les Marocains aux commerces de leur ville : repas, courses et plus encore, livrés en un clin d’œil. Bientôt disponible — restez connectés !" />
+    <meta name="theme-color" content="#171717" />
+    <link rel="canonical" href="https://blinkdelivery.ma/" />
+
+    <!-- Open Graph / social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Blink Delivery" />
+    <meta property="og:title" content="Blink Delivery — Bientôt disponible" />
+    <meta property="og:description" content="Vos plats et courses préférés, livrés en un clin d’œil. Restez connectés !" />
+    <meta property="og:url" content="https://blinkdelivery.ma/" />
+    <meta property="og:image" content="https://blinkdelivery.ma/assets/logo.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Blink Delivery — Bientôt disponible" />
+    <meta name="twitter:description" content="Vos plats et courses préférés, livrés en un clin d’œil. Restez connectés !" />
+    <meta name="twitter:image" content="https://blinkdelivery.ma/assets/logo.png" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+
+    <!-- Fonts: Inter (body) + Fredoka (rounded, Froople-like display heading; CORS-safe) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --primary: #171717;
+            /* Blink brand lime  (bg-primary / text-primary) */
+            --white: #ffffff;
+            --ink: #171717;
+            --hero-mesh: url("./assets/mesh.png");
+            --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--white);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button {
+            font-family: inherit;
+            border: 0;
+            background: none;
+            cursor: pointer
+        }
+
+        .froople {
+            font-family: "Fredoka", "Inter", sans-serif
+        }
+
+        /* ---------- Loading overlay (canvas splash that fades out) ---------- */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            opacity: 1;
+            transition: opacity .4s ease-out;
+        }
+
+        #loader.hide {
+            opacity: 0
+        }
+
+        #loader .box {
+            width: 160px;
+            height: 160px
+        }
+
+        #loader canvas {
+            width: 100%;
+            height: 100%;
+            display: block
+        }
+
+        /* ---------- Header ---------- */
+        header {
+            position: fixed;
+            inset-inline: 0;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            justify-content: center;
+            border-bottom: 1px solid transparent;
+            height: 100px;
+            background: transparent;
+            transition: background-color .4s var(--ease-out-quint), border-color .4s var(--ease-out-quint);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, .9);
+            backdrop-filter: blur(12px);
+            border-color: rgba(0, 0, 0, .06)
+        }
+
+        .header-inner {
+            position: relative;
+            display: flex;
+            width: 100%;
+            max-width: 1440px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 80px;
+        }
+
+        .logo-wrap {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .logo {
+            pointer-events: auto;
+            display: block;
+            transform: translateY(6px) scale(1.5) rotate(5.7deg);
+            opacity: 0;
+            transition: transform .6s var(--ease-out-quint), opacity .6s var(--ease-out-quint);
+        }
+
+        .logo svg,
+        .logo img {
+            display: block;
+            height: auto;
+            width: 100px
+        }
+
+        body.ready .logo {
+            transform: translateY(0) scale(1) rotate(0);
+            opacity: 1
+        }
+
+        .side {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity .3s ease-out, transform .3s ease-out;
+            pointer-events: none;
+        }
+
+        body.ready .side {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto
+        }
+
+        .pill {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            height: 44px;
+            padding: 0 32px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, .1);
+            color: #fff;
+            font-weight: 600;
+            transition: background-color .2s ease-out;
+        }
+
+        .pill:hover {
+            background: rgba(255, 255, 255, .2)
+        }
+
+        .pill .flag {
+            font-size: 18px;
+            line-height: 0
+        }
+
+        .pill svg {
+            width: 16px;
+            height: 16px
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            border-radius: 9999px;
+            padding: 10px 28px;
+            transition: transform .2s ease-out, filter .2s ease-out, box-shadow .2s ease-out, background-color .2s ease-out;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            filter: brightness(1.04);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .12)
+        }
+
+        .btn:active {
+            transform: scale(.95)
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, .1);
+            color: #fff
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, .2)
+        }
+
+        .btn-solid {
+            background: #fff;
+            color: var(--primary)
+        }
+
+        /* ---------- Mobile header ---------- */
+        .m-header {
+            display: none
+        }
+
+        .m-header .header-inner {
+            padding: 12px 16px
+        }
+
+        .burger {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 56px;
+            width: 56px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .1);
+            color: #fff;
+            transition: background-color .2s ease-out;
+        }
+
+        .burger:hover {
+            background: rgba(255, 255, 255, .2)
+        }
+
+        .burger svg {
+            width: 24px;
+            height: 24px
+        }
+
+        .m-nav {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows .3s ease-in-out, opacity .3s ease-in-out;
+            background: var(--primary);
+            border-radius: 0 0 16px 16px;
+        }
+
+        .m-nav.open {
+            grid-template-rows: 1fr;
+            opacity: 1
+        }
+
+        .m-nav .clip {
+            overflow: hidden;
+            border-radius: 0 0 16px 16px
+        }
+
+        .m-nav .pad {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            padding: 8px 16px 24px
+        }
+
+        .m-nav .links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .m-link {
+            display: block;
+            width: 100%;
+            text-align: center;
+            font-weight: 600;
+            font-size: 18px;
+            color: #fff;
+            background: rgba(255, 255, 255, .1);
+            border-radius: 12px;
+            padding: 16px 28px;
+            transition: transform .2s ease-out, background-color .2s ease-out;
+        }
+
+        .m-link:hover {
+            transform: translateY(-2px) scale(1.02);
+            background: rgba(255, 255, 255, .2)
+        }
+
+        .socials {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px
+        }
+
+        .social {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+            width: 40px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, .12);
+            transition: transform .2s ease-out, background-color .2s ease-out;
+        }
+
+        .social:hover {
+            transform: translateY(-2px) scale(1.1);
+            background: rgba(255, 255, 255, .25)
+        }
+
+        .social svg {
+            width: 20px;
+            height: 20px;
+            fill: #fff
+        }
+
+        /* ---------- Maintenance section ---------- */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fff
+        }
+
+        .section {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .mesh {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            user-select: none;
+            opacity: .8;
+            background-image: var(--hero-mesh);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            padding: 0 16px;
+            text-align: center
+        }
+
+        .content h1 {
+            font-family: "Fredoka", "Inter", sans-serif;
+            text-transform: uppercase;
+            line-height: 1;
+            letter-spacing: -.02em;
+            font-size: clamp(32px, 6vw, 64px);
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity .6s var(--ease-out-quint) .1s, transform .6s var(--ease-out-quint) .1s;
+        }
+
+        .content p {
+            max-width: 42rem;
+            font-weight: 600;
+            font-size: clamp(16px, 2.2vw, 24px);
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity .6s var(--ease-out-quint) .2s, transform .6s var(--ease-out-quint) .2s;
+        }
+
+        body.ready .content h1,
+        body.ready .content p {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width:1023px) {
+            .header-inner {
+                padding: 12px 16px
+            }
+
+            .logo svg,
+            .logo img {
+                width: 110px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading splash (canvas) -->
+    <div id="loader">
+        <div class="box"><canvas id="loader-canvas"></canvas></div>
+    </div>
+
+    <!-- Header (logo only) -->
+    <header class="desktop-header" id="header">
+        <div class="header-inner">
+            <div class="logo-wrap">
+                <a class="logo" aria-label="Blink" href="#" data-logo></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Maintenance -->
+    <div class="main">
+        <section class="section">
+            <div class="mesh"></div>
+            <div class="content">
+                <h1>Blink arrive bientôt</h1>
+                <p>Vos plats préférés, livrés en un clin d’œil. Préparez-vous à découvrir
+                    une nouvelle façon de commander. Restez connectés !</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.querySelectorAll('[data-logo]').forEach(function (a) { a.innerHTML = '<img src="./assets/logo.png" alt="Blink" width="150" />'; });
+
+        /* ---- Loading canvas splash + reveal ---- */
+        (function () {
+            var canvas = document.getElementById("loader-canvas");
+            var ctx = canvas.getContext("2d");
+            var dpr = window.devicePixelRatio || 1;
+            var size = 160;
+            canvas.width = size * dpr; canvas.height = size * dpr;
+            ctx.scale(dpr, dpr);
+            var cx = size / 2, cy = size / 2, r = 44;
+            var angle = 0, raf, running = true;
+
+            function frame() {
+                ctx.clearRect(0, 0, size, size);
+                ctx.lineWidth = 8; ctx.lineCap = "round";
+                ctx.strokeStyle = "rgba(255,255,255,.25)";
+                ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+                ctx.strokeStyle = "#ffffff";
+                ctx.beginPath(); ctx.arc(cx, cy, r, angle, angle + Math.PI * 0.5); ctx.stroke();
+                angle += 0.12;
+                if (running) raf = requestAnimationFrame(frame);
+            }
+            frame();
+
+            function finish() {
+                var loader = document.getElementById("loader");
+                loader.classList.add("hide");
+                running = false; cancelAnimationFrame(raf);
+                setTimeout(function () { loader.remove(); }, 450);
+                document.body.classList.add("ready");   // triggers header + content entrance
+            }
+            // wait for fonts + a short minimum so the splash never flashes
+            var min = new Promise(function (res) { setTimeout(res, 900); });
+            var fonts = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+            Promise.all([min, fonts]).then(finish);
+        })();
+
+        /* ---- Header scrolled state (subtle) ---- */
+        window.addEventListener("scroll", function () {
+            document.getElementById("header").classList.toggle("scrolled", window.scrollY > 24);
+        });
+    </script>
+</body>
+
+</html>
