@@ -104,7 +104,7 @@
 
 <main>
   <h1>Politique de confidentialité</h1>
-  <p class="updated">Dernière mise à jour : 30 décembre 2026</p>
+  <p class="updated">Dernière mise à jour : 31 décembre 2026</p>
 
   <p>
     Cette politique décrit les données personnelles que nous traitons par l'intermédiaire de nos
@@ -131,6 +131,7 @@
       <tr><td>Position précise</td><td>Remplissage automatique de l'adresse et affichage du livreur sur la carte</td><td>Uniquement pendant l'utilisation de l'application, après accord</td></tr>
       <tr><td>Historique de commandes et panier</td><td>Retrouver vos commandes et vous proposer vos habitudes</td><td>À chaque commande</td></tr>
       <tr><td>Messages, microphone</td><td>Discussion et appel vocal avec le restaurant ou le livreur</td><td>Seulement pendant un échange, après accord</td></tr>
+      <tr><td>Notes vocales</td><td>Compléter votre demande « sur mesure » à l'oral et répondre au livreur dans la conversation</td><td>Uniquement quand vous appuyez vous-même sur le micro</td></tr>
       <tr><td>Signalements et blocages</td><td>Modération des échanges et protection du client</td><td>Uniquement si vous signalez un message ou bloquez un livreur</td></tr>
       <tr><td>Jetons de notification (FCM)</td><td>Notifications de statut de commande et d'appel</td><td>Après l'inscription</td></tr>
     </tbody>
@@ -143,6 +144,7 @@
       <tr><td>Identité et téléphone du livreur</td><td>Gestion de l'équipe et contact pendant la course</td><td>À l'embauche</td></tr>
       <tr><td>Position, y compris en arrière-plan</td><td>Suivi réel de la livraison sur la carte et calcul du temps de course</td><td>Uniquement pendant que le coursier est en ligne, après accord explicite « tout le temps »</td></tr>
       <tr><td>Messages, microphone</td><td>Discussion et appel vocal avec le client</td><td>Seulement pendant un échange, après accord</td></tr>
+      <tr><td>Notes vocales</td><td>Entendre la demande du client et lui répondre sans s'arrêter</td><td>Uniquement quand vous appuyez vous-même sur le micro</td></tr>
       <tr><td>Signalements et blocages</td><td>Modération des échanges et protection du coursier</td><td>Uniquement si vous signalez un message ou bloquez un client</td></tr>
       <tr><td>Jetons de notification (FCM)</td><td>Attribution des courses et notifications d'appel</td><td>Après l'inscription</td></tr>
     </tbody>
@@ -175,6 +177,14 @@
     connexion) sont notés dans la conversation, afin de pouvoir expliquer ce qui s'est passé en cas de
     litige. La mention « appel en direct — il n'est enregistré nulle part » s'affiche sur l'écran d'appel.
   </p>
+  <div class="callout">
+    <strong>Les notes vocales sont autre chose, et restent un choix.</strong> Rien n'est enregistré à
+    votre insu : le micro s'ouvre uniquement lorsque vous appuyez sur la touche d'enregistrement, la
+    durée s'affiche pendant la prise, et l'enregistrement peut être annulé avant envoi. Une note envoyée
+    est lue seulement par les personnes concernées par cet échange — le livreur (ou le client) et
+    l'équipe Blink — et jamais par un tiers ni par un autre partenaire. Aucune transcription automatique
+    n'en est faite.
+  </div>
   <p>
     En contrepartie, chacun peut <strong>signaler un message</strong> et <strong>bloquer son
     interlocuteur</strong>. Un signalement conserve le motif, la précision éventuelle et un extrait du
@@ -187,7 +197,7 @@
   <p>Nous ne vendons pas vos données personnelles. Elles sont partagées uniquement dans la mesure nécessaire au service :</p>
   <ul>
     <li><strong>Les restaurants partenaires</strong> reçoivent les éléments nécessaires à la préparation et à la remise de la commande : articles, adresse de livraison, nom et téléphone du client.</li>
-    <li><strong>Les livreurs</strong> reçoivent les éléments nécessaires à la course : adresse, contact, et la position du client ou du restaurant pendant la livraison.</li>
+    <li><strong>Les livreurs</strong> reçoivent les éléments nécessaires à la course : adresse, contact, la note vocale éventuelle du client, et la position du client ou du restaurant pendant la livraison.</li>
     <li><strong>Google Firebase Cloud Messaging</strong> transporte les notifications push.</li>
     <li><strong>Notre hébergeur</strong> conserve les données techniques du service.</li>
     <li><strong>Les autorités</strong>, uniquement si la loi l'exige.</li>
@@ -197,6 +207,7 @@
   <ul>
     <li><strong>Positions des livreurs :</strong> 30 jours, puis suppression automatique. Elles ne sont conservées que pour permettre de revoir une livraison.</li>
     <li><strong>Journal des appels :</strong> 30 jours pour l'entrée de conversation (date, durée, résultat). Aucun audio n'étant conservé, il n'y a rien à supprimer de ce côté.</li>
+    <li><strong>Notes vocales :</strong> effacées automatiquement 7 jours après la fin de la course ou de la demande, fichier et référence compris. La ligne de conversation peut subsister, sans audio associé : elle devient non écoutable.</li>
     <li><strong>Signalements :</strong> le temps de leur traitement par la modération ; l'extrait du message visé est effacé avec les conversations, qui sont purgées automatiquement.</li>
     <li><strong>Blocages :</strong> tant que leur auteur ne les lève pas, ou jusqu'à suppression du compte.</li>
     <li><strong>Commandes :</strong> conservées pour la durée légale applicable en matière comptable et fiscale.</li>
@@ -208,8 +219,10 @@
   <p>
     Les échanges entre les applications et nos serveurs sont chiffrés en transit (HTTPS). L'accès aux
     serveurs est restreint et journalisé. La voix est acheminée par un canal chiffré de bout en bout
-    (DTLS-SRTP) entre nos propres serveurs, sans transcription ni conservation. Aucun service tiers de
-    traçage publicitaire n'est intégré dans les applications.
+    (DTLS-SRTP) entre nos propres serveurs, sans transcription ni conservation. Les notes vocales sont
+    rangées dans un répertoire privé, hors de toute zone publique : elles ne se relisent qu'au moyen d'un
+    lien personnel qui expire au bout de 24 heures. Aucun service tiers de traçage publicitaire n'est
+    intégré dans les applications.
   </p>
 
   <h2>7. Vos droits</h2>
@@ -219,7 +232,8 @@
     <em>Profil → Supprimer mon compte</em>. Cette action supprime définitivement votre compte, vos
     adresses, votre panier, vos préférences de notification et vos jetons d'appareil. Les enregistrements
     de commande conservés côté restaurant le sont sous forme détachée de votre identité, pour les
-    obligations comptables.
+    obligations comptables. Une note vocale déjà envoyée peut aussi être effacée sur simple demande à
+    l'adresse ci-dessous, sans attendre son expiration automatique.
   </p>
   <p>Vous pouvez également nous écrire à <a href="mailto:support@blinkdelivery.ma">support@blinkdelivery.ma</a>, et adresser toute réclamation auprès de la CNDP.</p>
   <p>
